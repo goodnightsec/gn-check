@@ -1,6 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { FROM_SCANS_LIST_STATE } from "./scansListParams";
 import { importScanBundle, type ImportCoverageMode } from "../api";
 import { Button, Checkbox, ErrorText, Field, FileInput, FormHint, Modal, ModalActions, Select } from "../components/ui";
 
@@ -20,7 +21,7 @@ export function ImportBundleModal({ onClose }: { onClose: () => void }) {
     },
     onSuccess: (res) => {
       void qc.invalidateQueries({ queryKey: ["scans"] });
-      navigate(`/scans/${res.scan_id}`);
+      navigate(`/scans/${res.scan_id}`, { state: FROM_SCANS_LIST_STATE });
     },
   });
 

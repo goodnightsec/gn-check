@@ -2,7 +2,7 @@ import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ChevronDown, Download } from "lucide-react";
 import type { ReactNode } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { api, scanBundleExportUrl, scanLogUrl, scanRawUrl, type CoverageOrigin, type EndpointCoverage } from "../api";
 import { hasRole, useMe } from "../auth";
 import { ScanFindingsView } from "../components/ScanFindingsView";
@@ -28,6 +28,7 @@ import {
   useConfirm,
 } from "../components/ui";
 import { formatDuration, scanEtaSeconds } from "../util";
+import { scanDetailBack } from "./scansListParams";
 
 export function ScanDetailPage() {
   const { id = "" } = useParams();
@@ -35,6 +36,15 @@ export function ScanDetailPage() {
   const canCancel = hasRole(me.data ?? undefined, "operator");
   const qc = useQueryClient();
   const confirm = useConfirm();
+  const navigate = useNavigate();
+  const location = useLocation();
+  // Back to the list with its filter and page: pop history when the list opened
+  // this scan, else open the bare list (which restores the stored filter).
+  const backToScans = () => {
+    const to = scanDetailBack(location);
+    if (to === -1) navigate(-1);
+    else navigate(to);
+  };
 
   const scan = useQuery({
     queryKey: ["scan", id],
@@ -65,7 +75,7 @@ export function ScanDetailPage() {
   return (
     <Page>
       <PageHeader
-        back={{ label: "Scans", to: "/scans" }}
+        back={{ label: "Scans", onClick: backToScans }}
         title={<span className="font-mono">{short}</span>}
         badges={d && <StateBadge state={d.state} />}
         actions={

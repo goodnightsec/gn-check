@@ -1,8 +1,16 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Filter } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Link, useNavigate, useSearchParams } from "react-router-dom";
-import { scanListSearch, type ScanListChange, type ScanListUrlState } from "./scansListParams";
+import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
+import {
+  FROM_SCANS_LIST_STATE,
+  SCANS_LIST_ENTRY_STATE,
+  isScansListEntry,
+  scanListSearch,
+  type ScanListChange,
+  type ScanListUrlState,
+} from "./scansListParams";
+import { readStoredScansFilters, restoredScansSearch, writeStoredScansFilters } from "./scansFilters";
 import { SCAN_FIELDS, nextScanFilter, scanFilterToRows } from "./scansFilterRows";
 import { api } from "../api";
 import { hasRole, useMe } from "../auth";
@@ -54,7 +62,7 @@ function RunScanModal({ onClose }: { onClose: () => void }) {
     onSuccess: (res) => {
       void qc.invalidateQueries({ queryKey: ["scans"] });
       onClose();
-      navigate(`/scans/${res.scan_id}`);
+      navigate(`/scans/${res.scan_id}`, { state: FROM_SCANS_LIST_STATE });
     },
   });
 
@@ -134,6 +142,18 @@ export function ScansPage() {
   const qc = useQueryClient();
   const confirm = useConfirm();
   const [searchParams, setSearchParams] = useSearchParams();
+  const location = useLocation();
+
+  // A bare visit (no filter params, an entry the list did not write) reopens
+  // with the last applied filter from localStorage; explicit URL params win.
+  // Until that replace lands, nothing is fetched or stored.
+  const restoreTo = useMemo(
+    () => restoredScansSearch(searchParams, isScansListEntry(location.state), readStoredScansFilters()),
+    [searchParams, location.state]
+  );
+  useEffect(() => {
+    if (restoreTo) setSearchParams(restoreTo, { replace: true, state: SCANS_LIST_ENTRY_STATE });
+  }, [restoreTo, setSearchParams]);
 
   const qParam = searchParams.get("q") ?? "";
   const fromParam = searchParams.get("started_from") ?? "";
@@ -161,7 +181,7 @@ export function ScansPage() {
         next,
         change
       );
-      setSearchParams(params, { replace });
+      setSearchParams(params, { replace, state: SCANS_LIST_ENTRY_STATE });
     },
     [qParam, fromParam, toParam, offset, setSearchParams]
   );
@@ -179,6 +199,14 @@ export function ScansPage() {
     return () => clearTimeout(t);
   }, [rows, urlFilter, applyFilters]);
 
+  // Mirror the applied filter into localStorage. The URL only changes on
+  // explicit actions or after the typing debounce, so this is debounced too.
+  // No filter removes the key. Offset stays URL-only.
+  useEffect(() => {
+    if (restoreTo) return;
+    writeStoredScansFilters(urlFilter);
+  }, [urlFilter, restoreTo]);
+
   const listQuery = useMemo(
     () => ({
       q: qParam.trim() || undefined,
@@ -193,6 +221,7 @@ export function ScansPage() {
   const scans = useQuery({
     queryKey: ["scans", listQuery],
     queryFn: () => api.listScans(listQuery),
+    enabled: restoreTo === null,
     // Re-poll the current page only; filters and offset stay put.
     refetchInterval: (q) => {
       const active = (q.state.data?.items ?? []).some((s) => s.state === "queued" || s.state === "running");
@@ -299,7 +328,7 @@ export function ScansPage() {
 
       {(cancel.isError || del.isError) && <ErrorText error={cancel.error ?? del.error} />}
 
-      {scans.isLoading ? (
+      {scans.isLoading || restoreTo ? (
         <Spinner />
       ) : scans.isError ? (
         <ErrorText error={scans.error} />
@@ -324,7 +353,11 @@ export function ScansPage() {
                   return (
                     <TRow key={s.id}>
                       <Td>
-                        <Link to={`/scans/${s.id}`} className={`font-mono text-xs ${linkClass}`}>
+                        <Link
+                          to={`/scans/${s.id}`}
+                          state={FROM_SCANS_LIST_STATE}
+                          className={`font-mono text-xs ${linkClass}`}
+                        >
                           {short}
                         </Link>
                       </Td>
