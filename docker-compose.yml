@@ -5,7 +5,7 @@ services:
     # Stay on 16 until a major upgrade is planned: the 18 image moved
     # PGDATA to /var/lib/postgresql/18/docker and needs a volume migration
     # (pg_upgrade or a fresh local volume) before the mount can change.
-    image: postgres:16-alpine@sha256:aa6cb33cf4c19c765cefcf48d96176258800870a9a1e930ad126200f9d825139
+    image: postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d
     environment:
       POSTGRES_USER: nuclei
       POSTGRES_PASSWORD: nuclei
