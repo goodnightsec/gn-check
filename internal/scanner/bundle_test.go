@@ -27,7 +27,7 @@ type bundleFile struct {
 // manifest is nil, a correct one is derived from templateFiles; pass a manifest
 // to inject a mismatch. extraTyped adds a raw header (e.g. a symlink) for the
 // negative tests.
-func makeBundle(t *testing.T, files []bundleFile, manifest *types.TemplateBundleManifest, extra func(*tar.Writer)) []byte {
+func makeBundle(t testing.TB, files []bundleFile, manifest *types.TemplateBundleManifest, extra func(*tar.Writer)) []byte {
 	t.Helper()
 	var buf bytes.Buffer
 	gz := gzip.NewWriter(&buf)
@@ -60,7 +60,7 @@ func makeBundle(t *testing.T, files []bundleFile, manifest *types.TemplateBundle
 	return buf.Bytes()
 }
 
-func writeTar(t *testing.T, tw *tar.Writer, name, content string) {
+func writeTar(t testing.TB, tw *tar.Writer, name, content string) {
 	t.Helper()
 	if err := tw.WriteHeader(&tar.Header{Name: name, Mode: 0o640, Size: int64(len(content)), Typeflag: tar.TypeReg}); err != nil {
 		t.Fatal(err)

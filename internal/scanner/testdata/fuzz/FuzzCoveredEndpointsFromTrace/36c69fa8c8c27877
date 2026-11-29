@@ -1,0 +1,2 @@
+go test fuzz v1
+[]byte("{\"templAte\":\"/t/a.yaml\",\"tYpe\":\"http\",\"input\":\":0:[0\",\"error\":\"none\"}")

@@ -16,6 +16,7 @@ import (
 	"sync"
 	"syscall"
 	"time"
+	"unicode"
 
 	"github.com/goodnightsec/gn-check/internal/types"
 )
@@ -290,7 +291,10 @@ func parseNaabuResults(path string) ([]string, error) {
 	seen := make(map[string]struct{})
 	var out []string
 	add := func(t string) {
-		if t == "" {
+		// Each target becomes one line of Nuclei's target list. A host:port never
+		// holds whitespace or control characters, so a record carrying them (a
+		// JSON-escaped newline, a stray CR) is dropped rather than passed on.
+		if t == "" || strings.IndexFunc(t, func(r rune) bool { return unicode.IsSpace(r) || unicode.IsControl(r) }) >= 0 {
 			return
 		}
 		if _, dup := seen[t]; dup {
