@@ -31,3 +31,33 @@ export function scanListSearch(
   }
   return { params, replace: change === "typing" };
 }
+
+// History state markers. The list tags the entries it writes itself, so a URL
+// without filter params it wrote (a cleared list) is told apart from a bare
+// visit, which restores the stored filter. Links from the list into a scan tag
+// the detail entry, so its back control knows the previous entry is the list.
+const SCANS_LIST_STATE_KEY = "gnCheckScansList";
+export const SCANS_LIST_ENTRY_STATE = { [SCANS_LIST_STATE_KEY]: "list" } as const;
+export const FROM_SCANS_LIST_STATE = { [SCANS_LIST_STATE_KEY]: "detail" } as const;
+
+function scansListMarker(state: unknown): unknown {
+  return typeof state === "object" && state !== null
+    ? (state as Record<string, unknown>)[SCANS_LIST_STATE_KEY]
+    : undefined;
+}
+
+/** isScansListEntry reports whether a history entry was written by the scans list itself. */
+export function isScansListEntry(state: unknown): boolean {
+  return scansListMarker(state) === "list";
+}
+
+/**
+ * scanDetailBack is where the scan detail's "Scans" back control goes: one
+ * history step back when the detail was opened from the list (restoring its
+ * filter and page from the URL), else the bare list, which reopens with the
+ * stored filter. Other ways in (a finding's first/last-seen link, a pasted
+ * URL) don't have the list as their previous entry, so they never pop history.
+ */
+export function scanDetailBack(location: { key: string; state: unknown }): -1 | "/scans" {
+  return location.key !== "default" && scansListMarker(location.state) === "detail" ? -1 : "/scans";
+}
