@@ -16,6 +16,23 @@ gofmt -l .       # fix listed files with gofmt -w
 Structured logs use `log/slog` with a JSON handler. Errors should wrap causes with `%w`; HTTP
 handlers return plain-text errors plus an appropriate status.
 
+### Fuzzing
+
+The parsers for untrusted input have Go native fuzz targets (`func FuzzXxx` in `*_test.go`):
+template-bundle extraction on the scanner node, the scan-bundle import (JSON and zip), the Nuclei
+results stream, the stats and trace parsers, the naabu results file, finding projection before
+storage, the coverage endpoint key, the portable template import, and the scans-list query. Plain
+`go test` runs their seed corpus. To fuzz them, run all targets for a fixed time each, or one
+target on its own:
+
+```sh
+bash scripts/fuzz.sh 30s   # every target, 30s each
+go test -run='^$' -fuzz='^FuzzBundleApply$' -fuzztime=5m ./internal/scanner
+```
+
+A failing input is saved under the package's `testdata/fuzz/<Target>/`. Commit it with the fix so
+it stays a regression seed.
+
 ### Database migrations
 
 `internal/store/migrations/0001_init.sql` is the consolidated fresh-deployment baseline, frozen
@@ -137,6 +154,8 @@ Linux host or routable network. See [Administration troubleshooting](admin/Troub
 GitHub Actions runs:
 
 - Go formatting, vet, build, and race-enabled tests;
+- every Go fuzz target for 30 seconds (`bash scripts/fuzz.sh`, job "Go fuzz (short)"); a failing
+  input is uploaded as the `fuzz-failures` artifact;
 - real-PostgreSQL store and backend integration tests, including migration checksums,
   lifecycle behavior, scope enforcement, and scan-bundle round trips; CI disables Go's test-result
   cache so every run exercises the fresh PostgreSQL service;

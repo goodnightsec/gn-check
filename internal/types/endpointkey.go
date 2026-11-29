@@ -6,6 +6,8 @@ import (
 	"net/url"
 	"strconv"
 	"strings"
+	"unicode"
+	"unicode/utf8"
 )
 
 // EndpointKey reduces a Nuclei trace address or finding matched-at value to the
@@ -54,13 +56,23 @@ func normalizeHost(host string) string {
 	if addr, err := netip.ParseAddr(host); err == nil {
 		return addr.String()
 	}
-	return strings.TrimSuffix(strings.ToLower(host), ".")
+	// Drop every trailing root dot, so the key normalizes to itself ("a.." and
+	// "a." both become "a"; ".." is no host at all). What is left may be an IP
+	// literal ("::0." is "::").
+	host = strings.TrimRight(strings.ToLower(host), ".")
+	if addr, err := netip.ParseAddr(host); err == nil {
+		return addr.String()
+	}
+	return host
 }
 
 func canonicalEndpoint(host, port string) string {
 	host = normalizeHost(host)
 	n, err := strconv.Atoi(port)
 	if host == "" || err != nil || n < 1 || n > 65535 {
+		return ""
+	}
+	if !keyableHost(host) {
 		return ""
 	}
 	return net.JoinHostPort(host, strconv.Itoa(n))
@@ -87,4 +99,27 @@ func defaultEndpointPort(scheme, protocol string) string {
 	default:
 		return ""
 	}
+}
+
+// keyableHost reports whether a normalized host can be keyed. No host holds
+// whitespace, control characters or URL delimiters, and only an IP literal may
+// carry a colon or a zone ("%eth0", made of interface-name characters).
+// Anything else (e.g. ":0:[0" or "::%[0" from a malformed record) is not a
+// host, and keying it would yield a key that does not map back to itself.
+func keyableHost(host string) bool {
+	if strings.IndexFunc(host, func(r rune) bool { return unicode.IsSpace(r) || unicode.IsControl(r) }) >= 0 ||
+		strings.ContainsAny(host, "[]/?#@") {
+		return false
+	}
+	if !strings.ContainsAny(host, ":%") {
+		return true
+	}
+	addr, err := netip.ParseAddr(host)
+	if err != nil {
+		return false
+	}
+	return strings.IndexFunc(addr.Zone(), func(r rune) bool {
+		return !(r < utf8.RuneSelf && (r == '.' || r == '_' || r == '-' ||
+			'0' <= r && r <= '9' || 'a' <= r && r <= 'z' || 'A' <= r && r <= 'Z'))
+	}) < 0
 }

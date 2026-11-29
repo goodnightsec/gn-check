@@ -328,6 +328,29 @@ fi
 	}
 }
 
+func TestParseNaabuResultsDropsTargetsWithWhitespace(t *testing.T) {
+	// Each target becomes one line of Nuclei's target list, so a record whose
+	// host carries a (JSON-escaped) newline or another space/control character
+	// must not reach it. Found by FuzzParseNaabuResults.
+	path := filepath.Join(t.TempDir(), "disc.jsonl")
+	content := `{"host":"a.invalid\nb.invalid","port":80}` + "\n" +
+		`{"host":"c.invalid\u0000","port":80}` + "\n" +
+		"0:\r0\n" +
+		"spaced host:22\n" +
+		"tab\there:22\n" +
+		"ok.invalid:8080\r\n"
+	if err := os.WriteFile(path, []byte(content), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	got, err := parseNaabuResults(path)
+	if err != nil {
+		t.Fatalf("parseNaabuResults: %v", err)
+	}
+	if want := []string{"ok.invalid:8080"}; !slices.Equal(got, want) {
+		t.Errorf("parseNaabuResults = %q, want %q", got, want)
+	}
+}
+
 func TestParseNaabuResultsMissingFile(t *testing.T) {
 	// naabu produced nothing (no open ports) => empty, not an error.
 	got, err := parseNaabuResults(filepath.Join(t.TempDir(), "nope.jsonl"))

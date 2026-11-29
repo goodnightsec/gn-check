@@ -1,6 +1,7 @@
 name: CI
 
-# Build, vet, format-check and test every push to main and every pull request.
+# Build, vet, format-check, test and briefly fuzz every push to main and every
+# pull request.
 on:
   push:
     branches: [main]
@@ -70,6 +71,34 @@ jobs:
         # Integration tests must exercise the fresh service, never Go's restored
         # test-result cache.
         run: go test -race -count=1 ./...
+
+  fuzz:
+    name: Go fuzz (short)
+    runs-on: ubuntu-latest
+    # Every native fuzz target (func FuzzXxx) for a short, fixed time. A crash
+    # fails the job; the failing input is uploaded so it can be committed as a
+    # regression seed under the package's testdata/fuzz/ directory.
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: go test -fuzz
+        run: bash scripts/fuzz.sh 30s
+
+      - name: Upload failing fuzz inputs
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: fuzz-failures
+          path: "**/testdata/fuzz/**"
+          if-no-files-found: ignore
 
   frontend:
     name: SPA typecheck / build

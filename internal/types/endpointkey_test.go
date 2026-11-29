@@ -16,6 +16,17 @@ func TestEndpointKey(t *testing.T) {
 		"2001:0db8::1":                          "",
 		"192.0.2.10:80":                         "192.0.2.10:80",
 		"example.com:abc":                       "",
+		":0:[0":                                 "",
+		"..:1":                                  "",
+		"0 .:53":                                "",
+		"a\tb:80":                               "",
+		"example.com..:443":                     "example.com:443",
+		"[a:b]:80":                              "",
+		"fe80::1%eth0":                          "",
+		"[fe80::1%eth0]:80":                     "[fe80::1%eth0]:80",
+		"[::%[0]:443":                           "",
+		"[::%a/b]:443":                          "",
+		"a%b:80":                                "",
 	}
 	for input, want := range cases {
 		if got := EndpointKey(input, ""); got != want {
@@ -33,6 +44,9 @@ func TestEndpointKeyProtocolDefaults(t *testing.T) {
 		{"example.com", "https", "example.com:443"},
 		{"example.com", "dns", "example.com:53"},
 		{"2001:db8::1", "ssl", "[2001:db8::1]:443"},
+		{"::0.", "ssl", "[::]:443"},
+		{"::%[0", "ssl", ""},
+		{"192.0.2.1.", "http", "192.0.2.1:80"},
 		{"example.com", "file", ""},
 	} {
 		if got := EndpointKey(tc.input, tc.protocol); got != tc.want {
