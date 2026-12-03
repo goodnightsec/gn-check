@@ -18,6 +18,14 @@ own. It never recolors images, so the brand bar (lockup on its midnight
 backing) and the "Open scan" button are PNGs with their colors baked in;
 badges are table cells. The rest of the mail shows Outlook's own inversion.
 
+Outlook 2019 for Mac also inverts on its own and honors neither the media
+query nor [data-ogsc]. It turns near-black text light but leaves mid-tone
+colors such as the indigo #4f46e5 or the gray #737373 as they are, which on
+its dark card falls below WCAG AA. So text that must stay readable there
+(finding links and zero counts) is inline in the body color #171717 and
+told apart by other means: links are underlined, zero counts are not bold.
+Clients that honor the dark rules still get the indigo link color.
+
 Typography mirrors web/src/index.css: the system UI sans stack sits inline on
 <body> and every table cell, because many clients ignore <style> blocks and
 Outlook doesn't inherit fonts into tables; the mono stack (docs/
@@ -50,7 +58,7 @@ UI_STYLE_GUIDE.md) is kept inline for machine values only.
       .gn-line { border-color: #262626 !important; }
       .gn-text { color: #f5f5f5 !important; }
       .gn-muted { color: #a3a3a3 !important; }
-      .gn-zero { color: #737373 !important; }
+      .gn-zero { color: #a3a3a3 !important; }
       .gn-link { color: #a5b4fc !important; }
       .gn-sev-critical { color: #f87171 !important; }
       .gn-sev-high { color: #fb923c !important; }
@@ -70,7 +78,7 @@ UI_STYLE_GUIDE.md) is kept inline for machine values only.
     [data-ogsb] .gn-brand { background-color: #020617 !important; }
     [data-ogsc] .gn-text { color: #f5f5f5 !important; }
     [data-ogsc] .gn-muted { color: #a3a3a3 !important; }
-    [data-ogsc] .gn-zero { color: #737373 !important; }
+    [data-ogsc] .gn-zero { color: #a3a3a3 !important; }
     [data-ogsc] .gn-link { color: #a5b4fc !important; }
     [data-ogsc] .gn-sev-critical { color: #f87171 !important; }
     [data-ogsc] .gn-sev-high { color: #fb923c !important; }
