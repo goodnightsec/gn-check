@@ -1,5 +1,11 @@
 # API reference
 
+A machine-readable OpenAPI 3.1 description of every route is in
+[`api/openapi.json`](../api/openapi.json). It is generated from the code (the route table in
+`internal/backend/http.go` and the Go request and response types) by `go run ./cmd/openapi-gen`;
+CI fails when the committed file is stale or a route is missing from it. This page stays the
+reference for behavior the types cannot express.
+
 The JSON API lives under `/api/*`. Interactive callers authenticate with the session cookie
 (see [Administration → Authentication](admin/Authentication.md)); headless
 automation authenticates with a **service-account token** presented as
