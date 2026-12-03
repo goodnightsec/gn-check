@@ -568,6 +568,9 @@ func (g *gen) schema(t types.Type) map[string]any {
 		inner := g.schema(x.Elem())
 		return map[string]any{"anyOf": []any{inner, map[string]any{"type": "null"}}}
 	case *types.Alias:
+		if o := x.Obj(); o.Pkg() != nil && o.Pkg().Path() == "encoding/json" && o.Name() == "RawMessage" {
+			return map[string]any{}
+		}
 		return g.schema(types.Unalias(x))
 	case *types.Named:
 		switch x.String() {
@@ -575,7 +578,9 @@ func (g *gen) schema(t types.Type) map[string]any {
 			return map[string]any{"type": "string", "format": "date-time"}
 		case "time.Duration":
 			return map[string]any{"type": "integer", "format": "int64", "description": "nanoseconds"}
-		case "encoding/json.RawMessage":
+		case "encoding/json.RawMessage", "encoding/json/jsontext.Value":
+			// Raw JSON of any shape. From Go 1.27 json.RawMessage is an alias
+			// of jsontext.Value; both give the same schema on every toolchain.
 			return map[string]any{}
 		}
 		if hasMethod(x, "MarshalJSON") {

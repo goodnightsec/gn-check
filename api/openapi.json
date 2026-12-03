@@ -1129,9 +1129,7 @@
             "format": "int64",
             "type": "integer"
           },
-          "raw": {
-            "description": "custom JSON encoding of Value"
-          },
+          "raw": {},
           "recast_at": {
             "anyOf": [
               {
@@ -1418,9 +1416,7 @@
           "name": {
             "type": "string"
           },
-          "raw": {
-            "description": "custom JSON encoding of Value"
-          },
+          "raw": {},
           "scan_id": {
             "type": "string"
           },
