@@ -39,6 +39,7 @@ import (
 	"sort"
 	"strconv"
 	"strings"
+	"unicode"
 )
 
 // BackendImportPath is the package whose routes are described.
@@ -260,7 +261,7 @@ type response struct {
 }
 
 func (g *gen) operation(r Route) map[string]any {
-	op := map[string]any{"operationId": opID(r)}
+	op := map[string]any{"operationId": opID(r), "summary": summaryOf(opID(r))}
 	if r.Handler != "" {
 		op["x-go-handler"] = r.Handler
 	}
@@ -552,6 +553,33 @@ func opID(r Route) string {
 	return strings.ToLower(r.Method) + strings.NewReplacer("/", "_", "{", "", "}", "", "-", "_").Replace(r.Path)
 }
 
+// summaryOf turns an operation ID such as "listScanFindings" into the short
+// summary "List scan findings" that API tools show next to the path. A run of
+// capitals such as "IDs" stays one word.
+func summaryOf(id string) string {
+	var b strings.Builder
+	prev := ' '
+	for i, c := range id {
+		lowerPrev := unicode.IsLower(prev)
+		prev = c
+		switch {
+		case c == '_':
+			b.WriteByte(' ')
+		case lowerPrev && unicode.IsUpper(c) && i+1 < len(id) && unicode.IsLower(rune(id[i+1])):
+			b.WriteByte(' ')
+			b.WriteRune(unicode.ToLower(c))
+		case lowerPrev && unicode.IsUpper(c):
+			b.WriteByte(' ')
+			b.WriteRune(c)
+		case i == 0:
+			b.WriteRune(unicode.ToUpper(c))
+		default:
+			b.WriteRune(c)
+		}
+	}
+	return b.String()
+}
+
 func tagOf(path string) string {
 	parts := strings.Split(strings.Trim(path, "/"), "/")
 	if len(parts) >= 2 && parts[0] == "api" {
@@ -760,6 +788,10 @@ func (g *gen) document(routes []Route) ([]byte, error) {
 	doc := map[string]any{
 		"openapi": "3.1.0",
 		"info":    Info,
+		// One relative server: the API is served from the backend's own origin
+		// (APP_BASE_URL), so clients and scanners resolve paths against the
+		// URL they were given.
+		"servers": []any{map[string]any{"url": "/", "description": "The backend's own origin (APP_BASE_URL)."}},
 		"paths":   paths,
 		"components": map[string]any{
 			"schemas": g.schemas,

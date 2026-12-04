@@ -181,3 +181,17 @@ func TestOperationsAreDescribed(t *testing.T) {
 		}
 	}
 }
+
+func TestSummaryOf(t *testing.T) {
+	for id, want := range map[string]string{
+		"listScanFindings":   "List scan findings",
+		"listTemplateIDs":    "List template IDs",
+		"health":             "Health",
+		"get_api_scans_id":   "Get api scans id",
+		"exportScanBundleV2": "Export scan bundle V2",
+	} {
+		if got := summaryOf(id); got != want {
+			t.Errorf("summaryOf(%q) = %q, want %q", id, got, want)
+		}
+	}
+}

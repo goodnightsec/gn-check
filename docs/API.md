@@ -6,6 +6,10 @@ A machine-readable OpenAPI 3.1 description of every route is in
 CI fails when the committed file is stale or a route is missing from it. This page stays the
 reference for behavior the types cannot express.
 
+To run the OWASP ZAP API scan against a disposable backend (for example one started with
+`AUTH_DISABLED=true`), driven by this description: `bash scripts/zap-api-scan.sh http://127.0.0.1:8080`.
+The script's header explains authentication and the reports it writes.
+
 The JSON API lives under `/api/*`. Interactive callers authenticate with the session cookie
 (see [Administration → Authentication](admin/Authentication.md)); headless
 automation authenticates with a **service-account token** presented as

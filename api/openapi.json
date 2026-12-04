@@ -2641,6 +2641,7 @@
           }
         },
         "security": [],
+        "summary": "Callback",
         "tags": [
           "auth"
         ],
@@ -2697,6 +2698,7 @@
           }
         },
         "security": [],
+        "summary": "Login",
         "tags": [
           "auth"
         ],
@@ -2723,6 +2725,7 @@
           }
         },
         "security": [],
+        "summary": "Logout redirect",
         "tags": [
           "auth"
         ],
@@ -2750,6 +2753,7 @@
           }
         },
         "security": [],
+        "summary": "Logout",
         "tags": [
           "auth"
         ],
@@ -2790,6 +2794,7 @@
             "bearer": []
           }
         ],
+        "summary": "Me",
         "tags": [
           "auth"
         ],
@@ -2909,6 +2914,7 @@
             "bearer": []
           }
         ],
+        "summary": "List findings",
         "tags": [
           "findings"
         ],
@@ -3025,6 +3031,7 @@
             "bearer": []
           }
         ],
+        "summary": "Export findings",
         "tags": [
           "findings"
         ],
@@ -3125,6 +3132,7 @@
             "bearer": []
           }
         ],
+        "summary": "Get finding",
         "tags": [
           "findings"
         ],
@@ -3235,6 +3243,7 @@
             "bearer": []
           }
         ],
+        "summary": "Set disposition",
         "tags": [
           "findings"
         ],
@@ -3353,6 +3362,7 @@
             "bearer": []
           }
         ],
+        "summary": "List finding occurrences",
         "tags": [
           "findings"
         ],
@@ -3463,6 +3473,7 @@
             "bearer": []
           }
         ],
+        "summary": "Recast severity",
         "tags": [
           "findings"
         ],
@@ -3557,6 +3568,7 @@
             "bearer": []
           }
         ],
+        "summary": "List nodes",
         "tags": [
           "nodes"
         ],
@@ -3655,6 +3667,7 @@
             "bearer": []
           }
         ],
+        "summary": "Create node",
         "tags": [
           "nodes"
         ],
@@ -3749,6 +3762,7 @@
             "bearer": []
           }
         ],
+        "summary": "Delete node",
         "tags": [
           "nodes"
         ],
@@ -3848,6 +3862,7 @@
             "bearer": []
           }
         ],
+        "summary": "Get node",
         "tags": [
           "nodes"
         ],
@@ -3956,6 +3971,7 @@
             "bearer": []
           }
         ],
+        "summary": "Update node",
         "tags": [
           "nodes"
         ],
@@ -4048,6 +4064,7 @@
             "bearer": []
           }
         ],
+        "summary": "Sync node templates",
         "tags": [
           "nodes"
         ],
@@ -4149,6 +4166,7 @@
             "bearer": []
           }
         ],
+        "summary": "Get occurrence",
         "tags": [
           "occurrences"
         ],
@@ -4242,6 +4260,7 @@
             "bearer": []
           }
         ],
+        "summary": "List scan policies",
         "tags": [
           "scan-policies"
         ],
@@ -4340,6 +4359,7 @@
             "bearer": []
           }
         ],
+        "summary": "Create scan policy",
         "tags": [
           "scan-policies"
         ],
@@ -4434,6 +4454,7 @@
             "bearer": []
           }
         ],
+        "summary": "Delete scan policy",
         "tags": [
           "scan-policies"
         ],
@@ -4533,6 +4554,7 @@
             "bearer": []
           }
         ],
+        "summary": "Get scan policy",
         "tags": [
           "scan-policies"
         ],
@@ -4641,6 +4663,7 @@
             "bearer": []
           }
         ],
+        "summary": "Update scan policy",
         "tags": [
           "scan-policies"
         ],
@@ -4754,6 +4777,7 @@
             "bearer": []
           }
         ],
+        "summary": "List scans",
         "tags": [
           "scans"
         ],
@@ -4845,6 +4869,7 @@
             "bearer": []
           }
         ],
+        "summary": "Create scan",
         "tags": [
           "scans"
         ],
@@ -4962,6 +4987,7 @@
             "bearer": []
           }
         ],
+        "summary": "Import scan bundle",
         "tags": [
           "scans"
         ],
@@ -5047,6 +5073,7 @@
             "bearer": []
           }
         ],
+        "summary": "Delete scan",
         "tags": [
           "scans"
         ],
@@ -5126,6 +5153,7 @@
             "bearer": []
           }
         ],
+        "summary": "Get scan",
         "tags": [
           "scans"
         ],
@@ -5210,6 +5238,7 @@
             "bearer": []
           }
         ],
+        "summary": "Cancel scan",
         "tags": [
           "scans"
         ],
@@ -5310,6 +5339,7 @@
             "bearer": []
           }
         ],
+        "summary": "Export scan bundle",
         "tags": [
           "scans"
         ],
@@ -5471,6 +5501,7 @@
             "bearer": []
           }
         ],
+        "summary": "List scan findings",
         "tags": [
           "scans"
         ],
@@ -5552,6 +5583,7 @@
             "bearer": []
           }
         ],
+        "summary": "Get scan log",
         "tags": [
           "scans"
         ],
@@ -5633,6 +5665,7 @@
             "bearer": []
           }
         ],
+        "summary": "Get scan raw",
         "tags": [
           "scans"
         ],
@@ -5726,6 +5759,7 @@
             "bearer": []
           }
         ],
+        "summary": "List schedules",
         "tags": [
           "schedules"
         ],
@@ -5824,6 +5858,7 @@
             "bearer": []
           }
         ],
+        "summary": "Create schedule",
         "tags": [
           "schedules"
         ],
@@ -5918,6 +5953,7 @@
             "bearer": []
           }
         ],
+        "summary": "Delete schedule",
         "tags": [
           "schedules"
         ],
@@ -6017,6 +6053,7 @@
             "bearer": []
           }
         ],
+        "summary": "Get schedule",
         "tags": [
           "schedules"
         ],
@@ -6160,6 +6197,7 @@
             "bearer": []
           }
         ],
+        "summary": "Update schedule",
         "tags": [
           "schedules"
         ],
@@ -6275,6 +6313,7 @@
             "bearer": []
           }
         ],
+        "summary": "Run schedule",
         "tags": [
           "schedules"
         ],
@@ -6369,6 +6408,7 @@
             "bearer": []
           }
         ],
+        "summary": "List service accounts",
         "tags": [
           "service-accounts"
         ],
@@ -6467,6 +6507,7 @@
             "bearer": []
           }
         ],
+        "summary": "Create service account",
         "tags": [
           "service-accounts"
         ],
@@ -6561,6 +6602,7 @@
             "bearer": []
           }
         ],
+        "summary": "Delete service account",
         "tags": [
           "service-accounts"
         ],
@@ -6672,6 +6714,7 @@
             "bearer": []
           }
         ],
+        "summary": "Rotate service account",
         "tags": [
           "service-accounts"
         ],
@@ -6765,6 +6808,7 @@
             "bearer": []
           }
         ],
+        "summary": "Delete sessions",
         "tags": [
           "sessions"
         ],
@@ -6869,6 +6913,7 @@
             "bearer": []
           }
         ],
+        "summary": "List sessions",
         "tags": [
           "sessions"
         ],
@@ -6943,6 +6988,7 @@
             "bearer": []
           }
         ],
+        "summary": "Delete session",
         "tags": [
           "sessions"
         ],
@@ -7004,6 +7050,7 @@
             "bearer": []
           }
         ],
+        "summary": "Get settings",
         "tags": [
           "settings"
         ],
@@ -7082,6 +7129,7 @@
             "bearer": []
           }
         ],
+        "summary": "Update settings",
         "tags": [
           "settings"
         ],
@@ -7143,6 +7191,7 @@
             "bearer": []
           }
         ],
+        "summary": "Get environment",
         "tags": [
           "settings"
         ],
@@ -7236,6 +7285,7 @@
             "bearer": []
           }
         ],
+        "summary": "List targets",
         "tags": [
           "targets"
         ],
@@ -7334,6 +7384,7 @@
             "bearer": []
           }
         ],
+        "summary": "Create target",
         "tags": [
           "targets"
         ],
@@ -7428,6 +7479,7 @@
             "bearer": []
           }
         ],
+        "summary": "Delete target",
         "tags": [
           "targets"
         ],
@@ -7527,6 +7579,7 @@
             "bearer": []
           }
         ],
+        "summary": "Get target",
         "tags": [
           "targets"
         ],
@@ -7635,6 +7688,7 @@
             "bearer": []
           }
         ],
+        "summary": "Update target",
         "tags": [
           "targets"
         ],
@@ -7729,6 +7783,7 @@
             "bearer": []
           }
         ],
+        "summary": "List template sets",
         "tags": [
           "template-sets"
         ],
@@ -7827,6 +7882,7 @@
             "bearer": []
           }
         ],
+        "summary": "Create template set",
         "tags": [
           "template-sets"
         ],
@@ -7928,6 +7984,7 @@
             "bearer": []
           }
         ],
+        "summary": "Import template set",
         "tags": [
           "template-sets"
         ],
@@ -8022,6 +8079,7 @@
             "bearer": []
           }
         ],
+        "summary": "Delete template set",
         "tags": [
           "template-sets"
         ],
@@ -8121,6 +8179,7 @@
             "bearer": []
           }
         ],
+        "summary": "Get template set",
         "tags": [
           "template-sets"
         ],
@@ -8229,6 +8288,7 @@
             "bearer": []
           }
         ],
+        "summary": "Update template set",
         "tags": [
           "template-sets"
         ],
@@ -8333,6 +8393,7 @@
             "bearer": []
           }
         ],
+        "summary": "List template set exclusions",
         "tags": [
           "template-sets"
         ],
@@ -8442,6 +8503,7 @@
             "bearer": []
           }
         ],
+        "summary": "Replace template set exclusions",
         "tags": [
           "template-sets"
         ],
@@ -8544,6 +8606,7 @@
             "bearer": []
           }
         ],
+        "summary": "Export template set",
         "tags": [
           "template-sets"
         ],
@@ -8647,6 +8710,7 @@
             "bearer": []
           }
         ],
+        "summary": "List template set members",
         "tags": [
           "template-sets"
         ],
@@ -8756,6 +8820,7 @@
             "bearer": []
           }
         ],
+        "summary": "Add template set members",
         "tags": [
           "template-sets"
         ],
@@ -8866,6 +8931,7 @@
             "bearer": []
           }
         ],
+        "summary": "Replace template set members",
         "tags": [
           "template-sets"
         ],
@@ -8968,6 +9034,7 @@
             "bearer": []
           }
         ],
+        "summary": "Remove template set member",
         "tags": [
           "template-sets"
         ],
@@ -9097,6 +9164,7 @@
             "bearer": []
           }
         ],
+        "summary": "List templates",
         "tags": [
           "templates"
         ],
@@ -9195,6 +9263,7 @@
             "bearer": []
           }
         ],
+        "summary": "Create template",
         "tags": [
           "templates"
         ],
@@ -9279,6 +9348,7 @@
             "bearer": []
           }
         ],
+        "summary": "Export templates",
         "tags": [
           "templates"
         ],
@@ -9391,6 +9461,7 @@
             "bearer": []
           }
         ],
+        "summary": "List template IDs",
         "tags": [
           "templates"
         ],
@@ -9491,6 +9562,7 @@
             "bearer": []
           }
         ],
+        "summary": "Import templates",
         "tags": [
           "templates"
         ],
@@ -9552,6 +9624,7 @@
             "bearer": []
           }
         ],
+        "summary": "Get template sync",
         "tags": [
           "templates"
         ],
@@ -9623,6 +9696,7 @@
             "bearer": []
           }
         ],
+        "summary": "Request template sync",
         "tags": [
           "templates"
         ],
@@ -9703,6 +9777,7 @@
             "bearer": []
           }
         ],
+        "summary": "List template sync runs",
         "tags": [
           "templates"
         ],
@@ -9794,6 +9869,7 @@
             "bearer": []
           }
         ],
+        "summary": "Update template sync config",
         "tags": [
           "templates"
         ],
@@ -9886,6 +9962,7 @@
             "bearer": []
           }
         ],
+        "summary": "Preview template sync source",
         "tags": [
           "templates"
         ],
@@ -9980,6 +10057,7 @@
             "bearer": []
           }
         ],
+        "summary": "Delete template",
         "tags": [
           "templates"
         ],
@@ -10079,6 +10157,7 @@
             "bearer": []
           }
         ],
+        "summary": "Get template",
         "tags": [
           "templates"
         ],
@@ -10187,6 +10266,7 @@
             "bearer": []
           }
         ],
+        "summary": "Update template",
         "tags": [
           "templates"
         ],
@@ -10229,6 +10309,7 @@
             "bearer": []
           }
         ],
+        "summary": "Version",
         "tags": [
           "version"
         ],
@@ -10254,11 +10335,18 @@
           }
         },
         "security": [],
+        "summary": "Health",
         "tags": [
           "healthz"
         ],
         "x-go-handler": "Server.handleHealth"
       }
     }
-  }
+  },
+  "servers": [
+    {
+      "description": "The backend's own origin (APP_BASE_URL).",
+      "url": "/"
+    }
+  ]
 }
