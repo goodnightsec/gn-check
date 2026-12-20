@@ -13,6 +13,10 @@ name: Dependabot review label
 # read-only GITHUB_TOKEN on pull_request. This workflow checks out no code,
 # runs no pull request code, and only adds a label.
 #
+# The head must be in the repository itself, like bot-trigger.yml: a pull
+# request from a fork starts nothing, so in a public repository a stranger
+# cannot open a run that holds a write token (SVT-9).
+#
 # The label must exist in the repository: the GitHub hardening guideline
 # requires the state labels needs-review, changes-requested,
 # ready-for-maintainer and blocked.
@@ -31,7 +35,9 @@ concurrency:
 jobs:
   label:
     name: Add needs-review
-    if: github.event.pull_request.user.login == 'dependabot[bot]'
+    if: >-
+      github.event.pull_request.user.login == 'dependabot[bot]' &&
+      github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
