@@ -35,6 +35,11 @@ name: Bot trigger
 # its number goes out, and only people and Apps with triage rights can set
 # labels (SVT-9).
 #
+# The head must be in the repository itself, so a pull request from a fork
+# starts nothing: in a public repository a stranger's pull request never
+# reaches a run that holds a routine's webhook secret. The check is skipped
+# on issues labels, which carry no pull request.
+#
 # No third-party actions, so nothing to pin.
 
 on:
@@ -51,9 +56,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 2
     if: >-
-      startsWith(github.event.label.name, 'bot:') ||
-      github.event.label.name == 'needs-review' ||
-      github.event.label.name == 'changes-requested'
+      (github.event_name == 'issues' &&
+        startsWith(github.event.label.name, 'bot:')) ||
+      (github.event_name == 'pull_request_target' &&
+        github.event.pull_request.head.repo.full_name == github.repository &&
+        (github.event.label.name == 'needs-review' ||
+         github.event.label.name == 'changes-requested'))
     concurrency:
       # One run per issue or pull request at a time. At most one later run
       # waits; an older waiting run is cancelled, and the weekday routine
