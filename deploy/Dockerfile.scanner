@@ -16,7 +16,7 @@ ARG NAABU_VERSION=2.8.0
 # Pinned to the native build platform so the Go toolchain never runs under
 # emulation; GOOS/GOARCH come from buildx and produce a static binary for the
 # target arch.
-FROM --platform=$BUILDPLATFORM golang:1.27-alpine@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280 AS build
+FROM --platform=$BUILDPLATFORM golang:1.27-alpine@sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa AS build
 ARG TARGETOS
 ARG TARGETARCH
 WORKDIR /src
@@ -78,7 +78,7 @@ RUN set -eux; \
 # base that has a package manager, then stage the full closure (libpcap + those
 # deps, minus libc which the micro base already ships — `ldd` flattens the whole
 # transitive tree) so the package-manager-less micro image can carry it verbatim.
-FROM redhat/ubi10-minimal:10.3@sha256:aebb7daff686a9f738ef94f0727a933de3280ecece334b0c235bbeffe8824332 AS libpcap
+FROM redhat/ubi10-minimal:10.3@sha256:370f1ad9dd0476c032fd13e8d62804ae1d076721300eaa28146ca4c9a9fe0686 AS libpcap
 RUN microdnf install -y libpcap && microdnf clean all
 RUN mkdir -p /libs && cp -aL /usr/lib64/libpcap.so.1 /libs/ && \
     ldd /usr/lib64/libpcap.so.1 | awk '/=> \// {print $3}' | grep -v 'libc\.so' \
@@ -95,7 +95,7 @@ RUN mkdir -p /libs && cp -aL /usr/lib64/libpcap.so.1 /libs/ && \
 # (in Docker's default capability set) to open raw sockets — or set
 # NAABU_SCAN_TYPE=connect to fall back to an unprivileged connect scan (no host
 # discovery, no libpcap needed).
-FROM redhat/ubi10-micro:10.3@sha256:ac15ee06158c6e68d17dafba8725ffd865d06fa7f809e3ff62d87342d16709c5
+FROM redhat/ubi10-micro:10.3@sha256:1521ee33ad17174d49e378027232eaf0ca114288e4db3a1d9e6a1a73febfd805
 COPY --from=nuclei /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/ca-certificates.crt
 COPY --from=libpcap /libs/ /usr/lib64/
 COPY --from=build /out/scanner /usr/local/bin/scanner
