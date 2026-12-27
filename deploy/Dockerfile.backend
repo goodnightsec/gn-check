@@ -3,7 +3,7 @@
 # ---- build the SPA (embedded into the backend binary) ----
 # Arch-independent JS build; pinned to the native platform so npm never runs
 # under emulation.
-FROM --platform=$BUILDPLATFORM node:26-alpine@sha256:86e5f875d14818ce8131f24a3e8936c20694140045b8f03b645e60534852424e AS web
+FROM --platform=$BUILDPLATFORM node:26-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33 AS web
 WORKDIR /web
 COPY web/package.json web/package-lock.json ./
 RUN npm ci
@@ -11,7 +11,7 @@ COPY web/ ./
 RUN npm run build
 
 # ---- build the backend binary (embeds web/dist), cross-compiled ----
-FROM --platform=$BUILDPLATFORM golang:1.27-alpine@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280 AS build
+FROM --platform=$BUILDPLATFORM golang:1.27-alpine@sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa AS build
 ARG TARGETOS
 ARG TARGETARCH
 WORKDIR /src
@@ -55,7 +55,7 @@ FROM alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c60
 RUN mkdir -p /var/lib/nsc && chown 1001:0 /var/lib/nsc && chmod 0750 /var/lib/nsc
 
 # ---- minimal runtime: static binary on Red Hat UBI 10 Micro, non-root ----
-FROM redhat/ubi10-micro:10.3@sha256:ac15ee06158c6e68d17dafba8725ffd865d06fa7f809e3ff62d87342d16709c5
+FROM redhat/ubi10-micro:10.3@sha256:1521ee33ad17174d49e378027232eaf0ca114288e4db3a1d9e6a1a73febfd805
 COPY --from=certs /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/ca-certificates.crt
 COPY --from=runtime-dirs --chown=1001:0 /var/lib/nsc/ /var/lib/nsc/
 COPY --from=build /out/backend /backend
